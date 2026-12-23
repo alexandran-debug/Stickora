@@ -35,3 +35,6 @@ build/
 /src/main/resources/application.properties
 /src/main/resources/application-local.properties
 .env
+# Imagenes cargadas por los usuarios
+/uploads/*
+!/uploads/.gitkeep

@@ -1,167 +1,578 @@
-# GPP – Gestión de Prácticas Profesionales
+# Stickora
+## Sistema de gestión de álbumes y cartas coleccionables Pokémon
 
-## Informe técnico del proyecto
+**Proyecto académico – Desarrollo de Software Web II**
 
-**Versión:** 1.0.0-SNAPSHOT  
-**Java:** 21  
-**Spring Boot:** 4.1.2  
-**Tipo:** Aplicación web  
-**Asignatura:** Desarrollo de Software Web II
+Stickora es una aplicación web desarrollada con Java y Spring Boot, orientada a la administración de álbumes y colecciones de cartas Pokémon. Su propósito es permitir el registro y organización de álbumes, la administración de sus cartas, el control de cantidades poseídas, la identificación de cartas faltantes y repetidas, y la incorporación de imágenes asociadas a las cartas.
 
----
-
-## 1. Introducción
-
-GPP (Gestión de Prácticas Profesionales) es una aplicación web orientada a facilitar la administración y el seguimiento de las prácticas profesionales de estudiantes.
-
-El sistema permite gestionar información de estudiantes, profesores, empresas, jefes directos y prácticas profesionales mediante una interfaz web. Además, incorpora distintos perfiles de usuario y controles de acceso para proteger las operaciones según los permisos correspondientes.
-
-El proyecto está organizado por capas, separando la presentación, la lógica de negocio, el acceso a datos y los componentes de seguridad.
-
-## 2. Objetivos
-
-### 2.1 Objetivo general
-
-Desarrollar una aplicación web que facilite la gestión de información y el seguimiento de prácticas profesionales, proporcionando herramientas diferenciadas para estudiantes y profesores.
-
-### 2.2 Objetivos específicos
-
-- Gestionar los registros de estudiantes y profesores.
-- Administrar información de empresas y jefes directos.
-- Registrar y gestionar prácticas profesionales.
-- Permitir a los estudiantes consultar la información de sus prácticas.
-- Proporcionar herramientas administrativas para los profesores.
-- Aplicar mecanismos de autenticación y autorización.
-- Mantener una estructura organizada y preparada para pruebas.
+El sistema utiliza una API REST para gestionar las operaciones y dos tecnologías de persistencia: MySQL para almacenar la información principal y MongoDB para registrar información de auditoría.
 
 ---
 
-## 3. Tecnologías utilizadas
+## 1. Información general del proyecto
 
-| Tecnología | Utilización |
+| Característica | Descripción |
 |---|---|
-| Java 21 | Lenguaje de programación. |
-| Spring Boot 4.1.2 | Framework principal. |
-| Spring MVC | Gestión de solicitudes web. |
-| Spring Security | Autenticación y autorización. |
-| Spring Data JPA | Persistencia relacional. |
-| Hibernate | Mapeo objeto-relacional. |
-| MySQL | Almacenamiento de información principal. |
-| Spring Data MongoDB | Integración documental. |
-| MongoDB | Almacenamiento de documentos de auditoría. |
-| Thymeleaf | Generación de vistas web. |
-| HTML y CSS | Construcción de interfaces. |
-| Maven | Dependencias, compilación y pruebas. |
+| Nombre | Stickora |
+| Tipo de proyecto | Aplicación web con API REST |
+| Lenguaje principal | Java 21 |
+| Framework | Spring Boot 4.1.2 |
+| Gestión de dependencias | Maven |
+| Base de datos relacional | MySQL 8.4.3 |
+| Base de datos documental | MongoDB |
+| Persistencia relacional | Spring Data JPA / Hibernate |
+| Persistencia documental | Spring Data MongoDB |
+| Puerto de ejecución | 8080 |
 
-## 4. Arquitectura y organización
+### Objetivo general
 
-La aplicación utiliza una arquitectura por capas que permite separar las responsabilidades y facilitar el mantenimiento.
+Desarrollar un sistema que permita administrar álbumes y cartas coleccionables mediante operaciones CRUD, incorporando funcionalidades para controlar las cantidades de cartas, identificar faltantes y repetidas, cargar imágenes y mantener registros de auditoría.
 
-### 4.1 Controladores
+### Objetivos específicos
 
-Reciben las solicitudes realizadas desde la interfaz web y coordinan las operaciones correspondientes. Existen controladores para estudiantes, profesores, empresas, jefes directos y prácticas profesionales, además de componentes para el acceso y la administración.
-
-### 4.2 Servicios
-
-Concentran la lógica de negocio y las operaciones necesarias para gestionar la información. Incluyen servicios de estudiantes, profesores, empresas, jefes directos, prácticas profesionales, cuentas y autorización.
-
-### 4.3 Repositorios
-
-Permiten acceder a la información persistida. Se utilizan repositorios para usuarios, estudiantes, profesores, empresas, jefes directos y prácticas profesionales.
-
-### 4.4 Modelos
-
-Representan las entidades y conceptos del sistema, entre ellos Usuario, Persona, Estudiante, Profesor, Empresa, JefeDirecto y PracticaProfesional. También se incluyen los conceptos Rol y EstadoPractica.
-
-### 4.5 Vistas
-
-Las vistas se desarrollaron con Thymeleaf y HTML. Incluyen inicio de sesión, paneles de usuario, listados y formularios administrativos.
+- Implementar el registro, consulta, modificación y eliminación de álbumes.
+- Administrar las cartas asociadas a cada álbum.
+- Controlar la cantidad de ejemplares que posee el usuario.
+- Identificar cartas faltantes y repetidas entre las cartas registradas.
+- Permitir la carga masiva de cartas.
+- Incorporar imágenes a las cartas mediante carga de archivos.
+- Aplicar validaciones para proteger la integridad de los datos.
+- Registrar operaciones de auditoría utilizando MongoDB.
+- Comprobar el funcionamiento mediante pruebas automatizadas y verificaciones manuales.
 
 ---
 
-## 5. Funcionalidades implementadas
+## 2. Tecnologías utilizadas
 
-### 5.1 Acceso al sistema
+### Java 21
 
-La aplicación dispone de una pantalla de inicio de sesión. La autenticación se gestiona mediante Spring Security y un servicio de usuarios.
+Lenguaje de programación utilizado para desarrollar la lógica de negocio, las entidades, los servicios y los controladores de la aplicación.
 
-Las contraseñas se procesan utilizando BCrypt. También se incorporan mecanismos de protección de solicitudes y cierre de sesión.
+### Spring Boot
 
-### 5.2 Gestión administrativa
+Framework que permite estructurar y ejecutar la aplicación, simplificando la configuración de componentes y la exposición de servicios REST.
 
-El perfil de profesor dispone de un panel administrativo desde el cual puede acceder a los siguientes módulos:
+### Spring Data JPA y Hibernate
 
-- Gestión de estudiantes.
-- Gestión de profesores.
-- Gestión de empresas.
-- Gestión de jefes directos.
-- Gestión de prácticas profesionales.
+Se utilizan para gestionar la persistencia de las entidades relacionales y las operaciones sobre la base de datos MySQL.
 
-Los módulos cuentan con vistas de listados y formularios para administrar los registros correspondientes.
+### MySQL
 
-### 5.3 Funcionalidades del estudiante
+Base de datos relacional encargada de almacenar la información principal del sistema, incluyendo álbumes y cartas Pokémon.
 
-El estudiante dispone de un panel y una sección de prácticas profesionales. Desde allí puede consultar la información que le corresponde y realizar las operaciones habilitadas para su perfil.
+### Spring Data MongoDB y MongoDB
 
-### 5.4 Gestión de prácticas profesionales
+Se utilizan para almacenar documentos de auditoría de las operaciones registradas por la aplicación.
 
-El sistema permite gestionar prácticas profesionales relacionadas con estudiantes, profesores, empresas y jefes directos.
+### Maven
 
-La información contempla fechas, descripción de actividades, estado y relaciones con las entidades correspondientes.
+Herramienta de construcción y administración de dependencias del proyecto. Se utiliza mediante Maven Wrapper para facilitar su ejecución.
 
-## 6. Seguridad y control de acceso
+### JUnit y Mockito
 
-La seguridad se implementó mediante Spring Security y controles de autorización.
-
-Se contemplan dos roles principales:
-
-- **ESTUDIANTE:** acceso a las funcionalidades habilitadas para estudiantes.
-- **PROFESOR:** acceso a las funcionalidades administrativas y de gestión.
-
-La configuración incluye autenticación, codificación de contraseñas mediante BCrypt, protección CSRF y cierre de sesión.
-
-También se incorporan controles para restringir las operaciones según el perfil del usuario y comprobar los permisos relacionados con las prácticas profesionales.
-
-## 7. Persistencia y auditoría
-
-El proyecto utiliza dos sistemas de almacenamiento con responsabilidades diferenciadas.
-
-### 7.1 MySQL
-
-MySQL se utiliza como base de datos relacional para almacenar la información principal del sistema. La persistencia se gestiona mediante Spring Data JPA e Hibernate.
-
-### 7.2 MongoDB
-
-MongoDB se integra mediante Spring Data MongoDB para gestionar documentos de auditoría. El proyecto incorpora una entidad documental, un repositorio y un servicio destinados a esta función.
-
-Esta separación permite diferenciar los datos operacionales de los registros documentales de auditoría.
+Herramientas utilizadas en las pruebas automatizadas de los servicios y componentes de la aplicación.
 
 ---
 
-## 8. Interfaz de usuario
+## 3. Arquitectura y organización del proyecto
 
-La interfaz se organiza mediante paneles diferenciados para estudiantes y profesores.
+Stickora utiliza una arquitectura organizada por responsabilidades, separando la exposición de los endpoints, la lógica de negocio, el acceso a datos y las funcionalidades complementarias.
 
-Se implementó una hoja de estilos compartida para mantener una presentación coherente entre las distintas pantallas. Se incorporaron estilos para formularios, botones, tablas, tarjetas, mensajes y elementos de navegación.
+La estructura principal del proyecto es la siguiente:
 
-También se consideraron ajustes para mejorar la visualización en pantallas de distintos tamaños.
+```text
+Stickora/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── cl/
+│   │   │       └── stickora/
+│   │   │           ├── album/
+│   │   │           ├── auditoria/
+│   │   │           ├── carta/
+│   │   │           ├── comun/
+│   │   │           ├── config/
+│   │   │           └── imagen/
+│   │   │
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       └── application-example.properties
+│   │
+│   └── test/
+│       └── java/
+│           └── cl/
+│               └── stickora/
+│                   ├── album/
+│                   ├── carta/
+│                   └── imagen/
+│
+├── uploads/
+│   └── .gitkeep
+│
+├── .gitignore
+├── mvnw
+├── mvnw.cmd
+├── pom.xml
+└── README.md
+```
 
-## 9. Pruebas y validación
+### Responsabilidad de los paquetes
 
-Se realizaron pruebas automatizadas mediante las herramientas de pruebas de Spring Boot.
+- **album:** contiene los componentes relacionados con la administración de álbumes.
+- **carta:** contiene la gestión de cartas Pokémon y la funcionalidad de carga masiva.
+- **auditoria:** contiene los componentes responsables del registro de operaciones en MongoDB.
+- **comun:** contiene componentes compartidos, como el manejo global de excepciones.
+- **config:** contiene configuraciones adicionales de la aplicación.
+- **imagen:** contiene la funcionalidad de carga y almacenamiento de imágenes.
 
-Las principales clases de pruebas son:
+La separación permite mantener el código organizado y facilita su mantenimiento y ampliación.
 
-- **SeguridadControllerTest:** pruebas relacionadas con seguridad y control de acceso.
-- **ServiciosCrudTest:** pruebas relacionadas con las operaciones de los servicios de gestión.
+---
 
-En la ejecución final mediante Maven se obtuvo el siguiente resultado:
+## 4. Modelo de datos
+
+El sistema utiliza MySQL para almacenar las entidades principales.
+
+### 4.1 Entidad Album
+
+Representa un álbum de cartas coleccionables.
+
+Sus principales atributos son:
+
+| Campo | Descripción |
+|---|---|
+| id | Identificador del álbum. |
+| nombre | Nombre del álbum. |
+| descripcion | Descripción del álbum. |
+| editorial | Editorial o responsable de la colección. |
+| fechaLanzamiento | Fecha de lanzamiento. |
+| imagenUrl | Dirección de la imagen asociada, cuando corresponda. |
+| cartas | Colección de cartas relacionadas con el álbum. |
+
+### 4.2 Entidad CartaPokemon
+
+Representa una carta perteneciente a un álbum.
+
+| Campo | Descripción |
+|---|---|
+| id | Identificador de la carta. |
+| numero | Número identificador de la carta dentro del álbum. |
+| nombre | Nombre de la carta Pokémon. |
+| tipo | Tipo de carta o Pokémon. |
+| rareza | Clasificación de rareza. |
+| edicion | Edición a la que pertenece. |
+| imagenUrl | Dirección de la imagen asociada, cuando corresponda. |
+| cantidadPoseida | Cantidad de ejemplares que posee el usuario. |
+| album | Álbum al que pertenece la carta. |
+
+### 4.3 Relación entre entidades
+
+La relación entre las entidades es de uno a muchos:
+
+- Un álbum puede contener varias cartas.
+- Cada carta pertenece a un álbum.
+- La eliminación de un álbum contempla la relación con sus cartas mediante las reglas de persistencia configuradas.
+
+Además, se establece una restricción de unicidad para evitar que un mismo número de carta se repita dentro de un mismo álbum.
+
+### 4.4 Persistencia de datos
+
+La información de álbumes y cartas se almacena en MySQL, utilizando las tablas:
+
+- `albumes`
+- `cartas_pokemon`
+
+Hibernate administra la correspondencia entre las entidades Java y las tablas de la base de datos.
+
+---
+
+## 5. Funcionalidades principales
+
+### 5.1 Administración de álbumes
+
+El sistema permite:
+
+- Crear álbumes.
+- Consultar todos los álbumes.
+- Consultar un álbum por su identificador.
+- Modificar los datos de un álbum.
+- Eliminar álbumes.
+
+### 5.2 Administración de cartas Pokémon
+
+Cada álbum permite administrar sus cartas mediante operaciones de registro, consulta, modificación y eliminación.
+
+Los datos registrados permiten identificar cada carta y controlar la cantidad de ejemplares que posee el usuario.
+
+### 5.3 Cartas faltantes
+
+La funcionalidad de cartas faltantes permite consultar las cartas que se encuentran registradas en un álbum y cuya cantidad poseída es igual a cero.
+
+De esta manera, el usuario puede identificar cuáles de las cartas ingresadas a la colección todavía no posee.
+
+**Consideración:** el sistema identifica como faltantes las cartas previamente registradas con cantidad cero. No genera automáticamente un catálogo completo de cartas de una colección.
+
+### 5.4 Cartas repetidas
+
+La funcionalidad de cartas repetidas permite consultar las cartas cuya cantidad poseída es superior a uno.
+
+Esto facilita identificar los ejemplares adicionales disponibles para intercambio o para completar otras colecciones.
+
+La cantidad de copias adicionales corresponde a la cantidad poseída menos una.
+
+### 5.5 Carga masiva de cartas
+
+El sistema incorpora un endpoint para registrar varias cartas mediante una sola solicitud.
+
+Esta funcionalidad permite reducir el tiempo necesario para ingresar una colección y facilita la incorporación de múltiples registros.
+
+### 5.6 Carga de imágenes
+
+Stickora permite asociar imágenes a las cartas mediante solicitudes multipart.
+
+El servicio de almacenamiento contempla:
+
+- Validación de archivos vacíos.
+- Límite de tamaño de 5 MB.
+- Tipos de imagen JPEG, PNG y WEBP.
+- Comprobación del formato real del archivo.
+- Generación de nombres únicos mediante UUID.
+- Protección frente a rutas de archivos no permitidas.
+- Acceso a las imágenes almacenadas mediante una dirección HTTP.
+
+Las imágenes se guardan en la carpeta `uploads/` del proyecto y se sirven mediante la configuración de recursos estáticos.
+
+Los archivos cargados por los usuarios se excluyen del repositorio Git para evitar publicar imágenes de prueba o contenido local.
+
+---
+
+## 6. API REST
+
+La aplicación expone endpoints REST para administrar los álbumes, las cartas y sus imágenes.
+
+La dirección base local es:
+
+```text
+http://localhost:8080
+```
+
+### 6.1 Endpoints de álbumes
+
+| Método HTTP | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/albumes` | Obtener todos los álbumes. |
+| GET | `/api/albumes/{id}` | Obtener un álbum por identificador. |
+| POST | `/api/albumes` | Crear un álbum. |
+| PUT | `/api/albumes/{id}` | Modificar un álbum. |
+| DELETE | `/api/albumes/{id}` | Eliminar un álbum. |
+
+### 6.2 Endpoints de cartas
+
+| Método HTTP | Endpoint | Descripción |
+|---|---|---|
+| GET | `/api/albumes/{albumId}/cartas` | Obtener las cartas de un álbum. |
+| POST | `/api/albumes/{albumId}/cartas` | Registrar una carta. |
+| GET | `/api/albumes/{albumId}/cartas/faltantes` | Consultar cartas faltantes. |
+| GET | `/api/albumes/{albumId}/cartas/repetidas` | Consultar cartas repetidas. |
+| POST | `/api/albumes/{albumId}/cartas/carga-masiva` | Registrar varias cartas. |
+| GET | `/api/cartas/{id}` | Consultar una carta por identificador. |
+| PUT | `/api/cartas/{id}` | Modificar una carta. |
+| DELETE | `/api/cartas/{id}` | Eliminar una carta. |
+| POST | `/api/cartas/{id}/imagen` | Cargar una imagen para una carta. |
+
+### 6.3 Formato de las solicitudes
+
+Las operaciones de creación y modificación reciben información mediante cuerpos JSON, excepto la carga de imágenes, que utiliza `multipart/form-data`.
+
+Ejemplo de creación de un álbum:
+
+**POST** `/api/albumes`
+
+```json
+{
+  "nombre": "Colección Pokémon",
+  "descripcion": "Álbum personal de cartas Pokémon",
+  "editorial": "The Pokémon Company",
+  "fechaLanzamiento": "2026-12-23"
+}
+```
+
+Ejemplo de registro de una carta:
+
+**POST** `/api/albumes/1/cartas`
+
+```json
+{
+  "numero": "001",
+  "nombre": "Pikachu",
+  "tipo": "Electrico",
+  "rareza": "Comun",
+  "edicion": "Coleccion inicial",
+  "cantidadPoseida": 2
+}
+```
+
+Los ejemplos muestran la estructura de los datos enviados. Los campos y validaciones definitivos corresponden a los DTO implementados en la aplicación.
+
+### 6.4 Respuestas HTTP
+
+La API utiliza códigos de estado HTTP para comunicar el resultado de las operaciones.
+
+| Código | Significado |
+|---|---|
+| 200 | Solicitud procesada correctamente. |
+| 201 | Recurso creado correctamente. |
+| 400 | Solicitud inválida o datos que no cumplen las validaciones. |
+| 404 | Recurso no encontrado. |
+| 409 | Conflicto de datos, cuando corresponda. |
+
+El manejo global de excepciones permite entregar respuestas controladas frente a errores de validación y recursos inexistentes.
+
+---
+
+## 7. Validaciones y manejo de errores
+
+El proyecto incorpora validaciones tanto en los datos recibidos como en los servicios responsables de procesarlos.
+
+Entre las principales validaciones se encuentran:
+
+- El nombre del álbum es obligatorio.
+- Se controlan las longitudes máximas de los campos de texto.
+- La fecha de lanzamiento es obligatoria.
+- La cantidad poseída no puede ser negativa.
+- El número de una carta no puede repetirse dentro del mismo álbum.
+- Se comprueba la existencia del álbum antes de registrar una carta.
+- Se comprueba la existencia de las cartas al realizar operaciones por identificador.
+- Las imágenes deben cumplir los requisitos de formato y tamaño.
+- Se controla el acceso a las rutas de almacenamiento.
+
+También se implementó un mecanismo global para gestionar excepciones y evitar que los errores de la aplicación se traduzcan en respuestas sin control.
+
+---
+
+## 8. Auditoría con MongoDB
+
+Además de la persistencia relacional, Stickora incorpora MongoDB para almacenar documentos de auditoría.
+
+Esta implementación utiliza Spring Data MongoDB y mantiene los registros en la base de datos:
+
+```text
+stickora_auditoria
+```
+
+Colección:
+
+```text
+auditoria_stickora
+```
+
+Los documentos de auditoría contemplan información como:
+
+- Acción realizada.
+- Tipo de entidad afectada.
+- Identificador de la entidad.
+- Usuario asociado a la operación.
+- Detalle de la acción.
+- Fecha y hora del registro.
+
+La integración fue comprobada mediante operaciones de la aplicación y la consulta de los documentos almacenados en MongoDB.
+
+Esta separación permite mantener los datos principales en MySQL y utilizar MongoDB para la información documental de auditoría.
+
+---
+
+## 9. Pruebas realizadas
+
+Se implementaron pruebas automatizadas para comprobar la lógica de negocio y el funcionamiento del almacenamiento de imágenes.
+
+### 9.1 Pruebas automatizadas
+
+| Clase de prueba | Cantidad |
+|---|---:|
+| AlbumServiceTest | 3 |
+| CartaPokemonServiceTest | 6 |
+| ImagenStorageServiceTest | 5 |
+| **Total** | **14** |
+
+Resultado obtenido durante la ejecución de las pruebas:
 
 | Resultado | Cantidad |
 |---|---:|
-| Pruebas ejecutadas | 39 |
+| Pruebas ejecutadas | 14 |
 | Fallidas | 0 |
 | Errores | 0 |
 | Omitidas | 0 |
 
-**Resultado final
+**Resultado:** BUILD SUCCESS.
+
+### 9.2 Verificaciones manuales
+
+También se realizaron verificaciones de funcionamiento mediante solicitudes HTTP, consultas a las bases de datos y comprobaciones del almacenamiento de archivos.
+
+Entre ellas:
+
+- Creación y consulta de álbumes.
+- Registro y consulta de cartas.
+- Identificación de cartas faltantes.
+- Identificación de cartas repetidas.
+- Carga masiva de cartas.
+- Rechazo de cantidades negativas.
+- Rechazo de números de carta duplicados.
+- Respuesta ante álbumes inexistentes.
+- Carga de imágenes en formato WEBP.
+- Consulta de imágenes mediante HTTP.
+- Comprobación de persistencia después de reiniciar la aplicación.
+- Verificación de registros de auditoría en MongoDB.
+
+Las pruebas automatizadas y manuales permiten comprobar distintos aspectos de la aplicación, desde las reglas de negocio hasta el almacenamiento de información.
+
+---
+
+## 10. Configuración del entorno
+
+### 10.1 Requisitos previos
+
+Para ejecutar el proyecto se necesita:
+
+- JDK 21.
+- MySQL 8.4 o compatible.
+- MongoDB.
+- Maven Wrapper, incluido en el repositorio.
+- Windows PowerShell o una terminal compatible.
+
+### 10.2 Base de datos MySQL
+
+La aplicación utiliza la base de datos:
+
+```text
+stickora_db
+```
+
+La conexión local de referencia es:
+
+```text
+jdbc:mysql://127.0.0.1:3306/stickora_db
+```
+
+### 10.3 Base de datos MongoDB
+
+La conexión local de referencia es:
+
+```text
+mongodb://127.0.0.1:27017/stickora_auditoria
+```
+
+### 10.4 Configuración de la aplicación
+
+El proyecto incluye el archivo:
+
+```text
+src/main/resources/application-example.properties
+```
+
+Este archivo contiene una configuración de referencia sin credenciales personales.
+
+Para ejecutar el proyecto localmente se debe crear:
+
+```text
+src/main/resources/application.properties
+```
+
+En ese archivo se configuran los parámetros de conexión de MySQL y MongoDB según el entorno de ejecución.
+
+**Importante:** el archivo de configuración local y las credenciales no deben publicarse en GitHub.
+
+---
+
+## 11. Instalación y ejecución
+
+### 11.1 Obtener el proyecto
+
+Clonar el repositorio:
+
+```powershell
+git clone https://github.com/alexandran-debug/Stickora.git
+```
+
+Ingresar a la carpeta:
+
+```powershell
+cd Stickora
+```
+
+### 11.2 Ejecutar las pruebas
+
+En Windows PowerShell:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+### 11.3 Compilar el proyecto
+
+```powershell
+.\mvnw.cmd clean package
+```
+
+### 11.4 Iniciar la aplicación
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+La aplicación se ejecutará localmente en:
+
+```text
+http://localhost:8080
+```
+
+Para utilizar todos los servicios es necesario que MySQL y MongoDB estén iniciados y que las conexiones estén configuradas correctamente.
+
+---
+
+## 12. Seguridad y buenas prácticas
+
+Durante el desarrollo se consideraron medidas para proteger la información y mantener el proyecto organizado:
+
+- Separación de la configuración local y la configuración de ejemplo.
+- Exclusión de credenciales y archivos locales mediante `.gitignore`.
+- Exclusión de las imágenes cargadas por usuarios del repositorio.
+- Validación del contenido y tamaño de los archivos.
+- Generación de nombres únicos para las imágenes.
+- Protección frente a rutas de almacenamiento no permitidas.
+- Control de datos inválidos antes de procesarlos.
+- Uso de identificadores para relacionar las entidades.
+- Separación de responsabilidades entre controladores, servicios y repositorios.
+
+Estas medidas contribuyen a la integridad de los datos y al mantenimiento de la aplicación.
+
+---
+
+## 13. Conclusión
+
+El desarrollo de Stickora permitió construir una solución orientada a la administración de álbumes y cartas coleccionables Pokémon, aplicando conceptos de programación orientada a objetos, arquitectura por capas, persistencia de datos y desarrollo de API REST.
+
+La integración de Spring Boot con MySQL permitió gestionar la información principal del sistema, mientras que MongoDB incorporó un mecanismo de almacenamiento documental para la auditoría.
+
+Entre las funcionalidades desarrolladas destacan la administración de álbumes y cartas, el control de cantidades poseídas, la identificación de cartas faltantes y repetidas, la carga masiva y el almacenamiento de imágenes.
+
+La incorporación de validaciones y pruebas automatizadas permitió comprobar el comportamiento de componentes importantes y detectar posibles errores durante el desarrollo.
+
+Finalmente, Stickora constituye una aplicación funcional que puede seguir ampliándose con nuevas características, como catálogos completos de colecciones, interfaces de usuario y herramientas adicionales para facilitar la administración de las cartas.
+
+---
+
+## 14. Repositorio
+
+**GitHub:**
+
+https://github.com/alexandran-debug/Stickora
+
+**Nombre del proyecto:** Stickora
+
+**Descripción:** Sistema de gestión de álbumes y cartas coleccionables Pokémon desarrollado con Java, Spring Boot, MySQL y MongoDB.
+
+---
+
+*Stickora — Organiza tu colección, registra tus cartas y descubre cuáles te faltan.*
