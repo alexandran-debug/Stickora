@@ -1,14 +1,12 @@
-package cl.gpp;
+package cl.stickora;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-// Clase principal del sistema GPP.
 @SpringBootApplication
-public class GestionPracticasApplication {
+public class StickoraApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(GestionPracticasApplication.class, args);
+        SpringApplication.run(StickoraApplication.class, args);
     }
-
 }
