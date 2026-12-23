@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${modo == 'nuevo' ? 'Nuevo estudiante' : 'Editar estudiante'}">Estudiante</title>
+    <link rel="stylesheet" th:href="@{/css/gpp.css}">
+</head>
+<body>
+<header>
+    <div>
+        <h1>GPP | Estudiantes</h1>
+        <p>Gestión de Prácticas Profesionales</p>
+    </div>
+</header>
+
+<main>
+    <p><a th:href="@{/admin/estudiantes}">← Volver a estudiantes</a></p>
+
+    <section class="form-card">
+        <h2 th:text="${modo == 'nuevo' ? 'Registrar estudiante' : 'Editar estudiante'}"></h2>
+
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <form th:object="${estudiante}"
+              th:action="${modo == 'nuevo'} ? @{/admin/estudiantes/guardar} : @{/admin/estudiantes/{id}/actualizar(id=${estudiante.id})}"
+              method="post">
+
+            <label for="nombreCompleto">Nombre completo</label>
+            <input id="nombreCompleto" type="text" th:field="*{nombreCompleto}" required maxlength="150">
+            <p class="error" th:if="${#fields.hasErrors('nombreCompleto')}"
+               th:errors="*{nombreCompleto}"></p>
+
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" th:field="*{correo}" required>
+            <p class="error" th:if="${#fields.hasErrors('correo')}"
+               th:errors="*{correo}"></p>
+
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="text" th:field="*{telefono}">
+
+            <label for="carrera">Carrera</label>
+            <input id="carrera" type="text" th:field="*{carrera}" required maxlength="120">
+            <p class="error" th:if="${#fields.hasErrors('carrera')}"
+               th:errors="*{carrera}"></p>
+
+            <label for="matricula">Matrícula</label>
+            <input id="matricula" type="text" th:field="*{matricula}" required maxlength="30">
+            <p class="error" th:if="${#fields.hasErrors('matricula')}"
+               th:errors="*{matricula}"></p>
+
+            <button type="submit"
+                    th:text="${modo == 'nuevo' ? 'Guardar estudiante' : 'Guardar cambios'}">
+            </button>
+            <a class="btn btn-secondary" th:href="@{/admin/estudiantes}">
+                Cancelar
+            </a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

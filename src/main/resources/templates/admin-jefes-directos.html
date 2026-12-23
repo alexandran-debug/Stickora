@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GPP - Jefes directos</title>
+    <link rel="stylesheet" th:href="@{/css/gpp.css}">
+</head>
+<body>
+<header>
+    <div>
+        <h1>GPP | Jefes directos</h1>
+        <p>Gestión de Prácticas Profesionales</p>
+    </div>
+</header>
+<main>
+    <p><a th:href="@{/admin}">← Volver a administración</a></p>
+    <section class="card">
+        <h2>Gestión de jefes directos</h2>
+        <p>Consulta y administra los jefes directos registrados.</p>
+
+        <p class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <p><a class="btn" th:href="@{/admin/jefes-directos/nuevo}">+ Registrar jefe directo</a></p>
+
+        <p class="vacio" th:if="${#lists.isEmpty(registros)}">No hay registros disponibles.</p>
+
+        <div th:if="${!#lists.isEmpty(registros)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Cargo</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="registro : ${registros}">
+                    <td th:text="${registro.id}"></td>
+                    <td th:text="${registro.nombreCompleto}"></td>
+                    <td th:text="${registro.cargo}"></td>
+                    <td th:text="${registro.correo}"></td>
+                    <td th:text="${registro.telefono}"></td>
+                    <td>
+                        <a class="btn btn-secondary"
+                           th:href="@{/admin/jefes-directos/{id}/editar(id=${registro.id})}">Editar</a>
+                        <form th:action="@{/admin/jefes-directos/{id}/eliminar(id=${registro.id})}"
+                              method="post" style="display:inline">
+                            <button class="btn-danger" type="submit"
+                                    onclick="return confirm('¿Seguro que deseas eliminar este jefe directo?')">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

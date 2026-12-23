@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar práctica | GPP</title>
+    <link rel="stylesheet" th:href="@{/css/gpp.css}">
+</head>
+<body>
+<header>
+    <div>
+        <h1>GPP | Registrar práctica</h1>
+        <p>Gestión de Prácticas Profesionales</p>
+    </div>
+</header>
+<main>
+    <p><a th:href="@{/estudiante/practicas}">← Volver a mis prácticas</a></p>
+
+    <section class="form-card">
+        <h2>Nueva práctica profesional</h2>
+        <p class="nota">
+            Tu perfil se asignará automáticamente y la práctica quedará inicialmente pendiente.
+        </p>
+
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <form th:action="@{/estudiante/practicas/guardar}"
+              th:object="${practica}" method="post">
+
+            <label for="profesorId">Profesor supervisor</label>
+            <select id="profesorId" name="profesorId" required>
+                <option value="">Seleccione un profesor</option>
+                <option th:each="p : ${profesores}"
+                        th:value="${p.id}"
+                        th:text="${p.nombreCompleto}"></option>
+            </select>
+
+            <label for="empresaId">Empresa</label>
+            <select id="empresaId" name="empresaId" required>
+                <option value="">Seleccione una empresa</option>
+                <option th:each="e : ${empresas}"
+                        th:value="${e.id}"
+                        th:text="${e.nombre}"></option>
+            </select>
+
+            <label for="jefeDirectoId">Jefe directo</label>
+            <select id="jefeDirectoId" name="jefeDirectoId" required>
+                <option value="">Seleccione un jefe directo</option>
+                <option th:each="j : ${jefes}"
+                        th:value="${j.id}"
+                        th:text="${j.nombreCompleto}"></option>
+            </select>
+
+            <label for="fechaInicio">Fecha de inicio</label>
+            <input id="fechaInicio" type="date"
+                   th:field="*{fechaInicio}" required>
+
+            <label for="fechaTermino">Fecha de término</label>
+            <input id="fechaTermino" type="date"
+                   th:field="*{fechaTermino}" required>
+
+            <label for="descripcionActividades">Descripción de actividades</label>
+            <textarea id="descripcionActividades"
+                      th:field="*{descripcionActividades}"
+                      maxlength="2000" required></textarea>
+
+            <button type="submit">Registrar práctica</button>
+            <a class="btn btn-secondary"
+               th:href="@{/estudiante/practicas}">
+                Cancelar
+            </a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

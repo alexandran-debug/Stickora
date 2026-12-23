@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${modo == 'nuevo' ? 'Nuevo jefe directo' : 'Editar jefe directo'}">Jefe directo</title>
+    <link rel="stylesheet" th:href="@{/css/gpp.css}">
+</head>
+<body>
+<header>
+    <div>
+        <h1>GPP | Jefes directos</h1>
+        <p>Gestión de Prácticas Profesionales</p>
+    </div>
+</header>
+<main>
+    <p><a th:href="@{/admin/jefes-directos}">← Volver a jefes directos</a></p>
+    <section class="form-card">
+        <h2 th:text="${modo == 'nuevo' ? 'Registrar jefe directo' : 'Editar jefe directo'}"></h2>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+
+        <form th:object="${jefe}"
+              th:action="${modo == 'nuevo'} ? @{/admin/jefes-directos/guardar} : @{/admin/jefes-directos/{id}/actualizar(id=${jefe.id})}"
+              method="post">
+
+            <label for="nombreCompleto">Nombre completo</label>
+            <input id="nombreCompleto" type="text" th:field="*{nombreCompleto}" required maxlength="150">
+            <p class="error" th:if="${#fields.hasErrors('nombreCompleto')}" th:errors="*{nombreCompleto}"></p>
+
+            <label for="cargo">Cargo</label>
+            <input id="cargo" type="text" th:field="*{cargo}" required maxlength="100">
+            <p class="error" th:if="${#fields.hasErrors('cargo')}" th:errors="*{cargo}"></p>
+
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" th:field="*{correo}" required>
+            <p class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
+
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="text" th:field="*{telefono}" required maxlength="20">
+            <p class="error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></p>
+
+            <button type="submit"
+                    th:text="${modo == 'nuevo' ? 'Guardar jefe directo' : 'Guardar cambios'}"></button>
+            <a class="btn btn-secondary" th:href="@{/admin/jefes-directos}">Cancelar</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>

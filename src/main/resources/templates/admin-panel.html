@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración | GPP</title>
+    <link rel="stylesheet" th:href="@{/css/gpp.css}">
+</head>
+<body>
+<header>
+    <div>
+        <h1>GPP | Administración</h1>
+        <p>Gestión de Prácticas Profesionales</p>
+    </div>
+</header>
+
+<main>
+    <p>
+        <a class="btn btn-secondary" th:href="@{/panel}">
+            ← Volver al panel principal
+        </a>
+    </p>
+
+    <h2>Módulos de administración</h2>
+
+    <div class="grid">
+        <section class="card">
+            <h2>Estudiantes</h2>
+            <p>Consultar y administrar los registros de estudiantes.</p>
+            <a class="btn" th:href="@{/admin/estudiantes}">Ver estudiantes</a>
+        </section>
+
+        <section class="card">
+            <h2>Profesores</h2>
+            <p>Consultar y administrar los profesores supervisores.</p>
+            <a class="btn" th:href="@{/admin/profesores}">Ver profesores</a>
+        </section>
+
+        <section class="card">
+            <h2>Empresas</h2>
+            <p>Consultar las empresas registradas.</p>
+            <a class="btn" th:href="@{/admin/empresas}">Ver empresas</a>
+        </section>
+
+        <section class="card">
+            <h2>Jefes directos</h2>
+            <p>Consultar los jefes directos registrados.</p>
+            <a class="btn" th:href="@{/admin/jefes-directos}">Ver jefes</a>
+        </section>
+
+        <section class="card">
+            <h2>Prácticas profesionales</h2>
+            <p>Consultar las prácticas profesionales registradas.</p>
+            <a class="btn" th:href="@{/admin/practicas}">Ver prácticas</a>
+        </section>
+    </div>
+</main>
+</body>
+</html>
