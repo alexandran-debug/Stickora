@@ -576,3 +576,91 @@ https://github.com/alexandran-debug/Stickora
 ---
 
 *Stickora — Organiza tu colección, registra tus cartas y descubre cuáles te faltan.*
+
+---
+
+## 15. Evidencias del proyecto
+
+Las siguientes capturas documentan la configuración, estructura de la base de datos, funcionamiento de los endpoints REST, funcionalidades especiales, validaciones, auditoría y pruebas automatizadas de Stickora.
+
+Todas las imágenes se encuentran dentro de la carpeta `evidencias-entrega/` del repositorio.
+
+### 15.1 Configuración y base de datos
+
+**Estructura general del proyecto**
+
+![Estructura del proyecto](evidencias-entrega/01-configuracion/01-estructura-proyecto.png)
+
+**Configuración de conexión con MySQL**
+
+![Conexión MySQL](evidencias-entrega/01-configuracion/02-conexion-mysql.png)
+
+**Tablas de la base de datos**
+
+![Tablas de Stickora](evidencias-entrega/01-configuracion/03a-tablas-base-datos.png)
+
+**Estructura de la tabla de álbumes**
+
+![Estructura de álbumes](evidencias-entrega/01-configuracion/03b-estructura-albumes.png)
+
+**Estructura de la tabla de cartas Pokémon**
+
+![Estructura de cartas](evidencias-entrega/01-configuracion/03c-estructura-cartas.png)
+
+**Relación entre álbumes y cartas**
+
+![Relación entre álbumes y cartas](evidencias-entrega/01-configuracion/03d-relacion-album-cartas.png)
+
+### 15.2 Gestión de álbumes
+
+La siguiente evidencia muestra las operaciones de consulta y creación de álbumes mediante la API REST.
+
+![Listado y creación de álbumes](evidencias-entrega/02-albumes/04-listar-y-crear-album.png)
+
+### 15.3 Gestión de cartas Pokémon
+
+Esta captura documenta la creación y consulta de cartas asociadas a un álbum.
+
+![Creación y listado de cartas](evidencias-entrega/03-cartas/05-crear-y-listar-cartas.png)
+
+### 15.4 Funcionalidades especiales
+
+**Consulta de cartas faltantes**
+
+![Cartas faltantes](evidencias-entrega/04-funciones-especiales/06-cartas-faltantes.png)
+
+**Consulta de cartas repetidas y copias adicionales**
+
+![Cartas repetidas](evidencias-entrega/04-funciones-especiales/07-cartas-repetidas.png)
+
+**Carga masiva de cartas**
+
+![Carga masiva](evidencias-entrega/04-funciones-especiales/08-carga-masiva.png)
+
+### 15.5 Gestión de imágenes
+
+La evidencia muestra la carga y consulta de una imagen asociada a una carta Pokémon.
+
+![Carga de imagen](evidencias-entrega/05-imagenes/09-carga-imagen.png)
+
+**Visualización de imagen**
+
+![Imagen de Pikachu](evidencias-entrega/05-imagenes/09b-imagen-pikachu.png)
+
+### 15.6 Validaciones
+
+Se documentan las respuestas de la API frente a datos inválidos, incluyendo números de carta duplicados y cantidades negativas.
+
+![Validaciones de la API](evidencias-entrega/06-validaciones/10-validaciones.png)
+
+### 15.7 Auditoría
+
+La siguiente captura muestra los registros de auditoría almacenados en MongoDB para las operaciones realizadas en el sistema.
+
+![Auditoría MongoDB](evidencias-entrega/07-auditoria/11-auditoria-mongodb.png)
+
+### 15.8 Pruebas automatizadas
+
+La evidencia presenta la ejecución de las pruebas automatizadas del proyecto mediante Maven.
+
+![Pruebas automatizadas](evidencias-entrega/08-pruebas/12-pruebas-automatizadas.png)
