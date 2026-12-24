@@ -3,7 +3,7 @@
 
 **Proyecto académico – Desarrollo de Software Web II**
 
-Stickora es una aplicación web desarrollada con Java y Spring Boot, orientada a la administración de álbumes y colecciones de cartas Pokémon. Su propósito es permitir el registro y organización de álbumes, la administración de sus cartas, el control de cantidades poseídas, la identificación de cartas faltantes y repetidas, y la incorporación de imágenes asociadas a las cartas.
+Stickora es una aplicación backend desarrollada con Java y Spring Boot que expone sus funcionalidades mediante una API REST, orientada a la administración de álbumes y colecciones de cartas Pokémon. Su propósito es permitir el registro y organización de álbumes, la administración de sus cartas, el control de cantidades poseídas, la identificación de cartas faltantes y repetidas, y la incorporación de imágenes asociadas a las cartas.
 
 El sistema utiliza una API REST para gestionar las operaciones y dos tecnologías de persistencia: MySQL para almacenar la información principal y MongoDB para registrar información de auditoría.
 
@@ -96,7 +96,6 @@ Stickora/
 │   │   │           └── imagen/
 │   │   │
 │   │   └── resources/
-│   │       ├── application.properties
 │   │       └── application-example.properties
 │   │
 │   └── test/
@@ -372,7 +371,7 @@ Los documentos de auditoría contemplan información como:
 - Acción realizada.
 - Tipo de entidad afectada.
 - Identificador de la entidad.
-- Usuario asociado a la operación.
+- Identificador del actor registrado por la aplicación (actualmente, "SISTEMA").
 - Detalle de la acción.
 - Fecha y hora del registro.
 
